@@ -1,2 +1,2 @@
 # WeddingInvitation
-Wedding invitation - Omkar &amp; Pratiksha
+Wedding invitation - Omkar - Pratiksha

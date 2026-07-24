@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omkar & Pratiksha — Wedding Invitation</title>
+  <meta name="description" content="We invite you to celebrate the wedding of Omkar & Pratiksha on August 30, 2026 at Imperial Banquets and Lawns, Baramati.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- AOS Library (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & GLOBAL RESETS
+       ========================================================================== */
+    :root {
+      --bg-color: #FFF9F5;
+      --gold-accent: #D4AF37;
+      --gold-light: #F3E5AB;
+      --sky-blue: #6EC8E5;
+      --silk-pink: #F28DB2;
+      --text-primary: #2B2B2B;
+      --text-muted: #666666;
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(212, 175, 55, 0.25);
+      
+      --font-calligraphy: 'Great Vibes', cursive;
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-venue: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       PRELOADER
+       ========================================================================== */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #preloader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-names {
+      font-family: var(--font-calligraphy);
+      font-size: 3.5rem;
+      color: var(--gold-accent);
+      margin-bottom: 1rem;
+      animation: pulseGlow 2s infinite alternate;
+    }
+
+    .loader-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: var(--gold-accent);
+      border-radius: 50%;
+      animation: spin 1s infinite linear;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      from { text-shadow: 0 0 5px rgba(212, 175, 55, 0.2); }
+      to { text-shadow: 0 0 20px rgba(212, 175, 55, 0.6); }
+    }
+
+    /* ==========================================================================
+       BACKGROUND FLOATING CANVAS & FLOATING CONTROLS
+       ========================================================================== */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .music-control {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--gold-accent);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-accent);
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+
+    .music-control:hover {
+      transform: scale(1.1);
+      background: var(--gold-accent);
+      color: #fff;
+    }
+
+    /* Corner Floral Frame Accents */
+    .corner-floral {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 2;
+    }
+    .corner-tl { top: 10px; left: 10px; }
+    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+
+    /* Luxury Gold Dividers */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2.5rem auto;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    .gold-divider::before, .gold-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-accent), transparent);
+    }
+
+    .gold-divider i {
+      color: var(--gold-accent);
+      padding: 0 15px;
+      font-size: 1.2rem;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, rgba(255,249,245,0.92) 0%, rgba(242,141,178,0.08) 50%, rgba(110,200,229,0.08) 100%);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-names {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      color: var(--gold-accent);
+      line-height: 1.2;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-names span {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 0.6em;
+      color: var(--silk-pink);
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    .hero-date {
+      font-family: var(--font-heading);
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: var(--text-primary);
+      letter-spacing: 2px;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-accent);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+      40% { transform: translate(-50%, -10px); }
+      60% { transform: translate(-50%, -5px); }
+    }
+
+    /* ==========================================================================
+       SECTION COMMON STYLES
+       ========================================================================== */
+    section {
+      padding: 5rem 1.5rem;
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sky-blue);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Glassmorphism Card Base */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.12);
+    }
+
+    /* ==========================================================================
+       COUPLE SECTION
+       ========================================================================== */
+    .couple-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .couple-container {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .couple-img-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      border: 8px solid #FFF;
+    }
+
+    .couple-img-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.8s ease;
+    }
+
+    .couple-img-wrapper:hover img {
+      transform: scale(1.03);
+    }
+
+    .couple-intro-text {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    @media (min-width: 992px) {
+      .couple-intro-text { text-align: left; }
+    }
+
+    .couple-intro-text h3 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--gold-accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .couple-intro-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ==========================================================================
+       INDIVIDUAL PORTRAITS (BRIDE & GROOM)
+       ========================================================================== */
+    .portraits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .portraits-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .portrait-card {
+      padding: 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      max-width: 380px;
+      height: 480px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--glass-border);
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .portrait-card:hover .portrait-frame img {
+      transform: scale(1.05);
+    }
+
+    .portrait-name {
+      font-family: var(--font-calligraphy);
+      font-size: 3rem;
+      color: var(--gold-accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .portrait-role {
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+      color: var(--silk-pink);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       WEDDING EVENTS TIMELINE
+       ========================================================================== */
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .events-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .event-card {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .event-icon {
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-accent));
+      color: #FFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .event-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .event-date-time {
+      font-weight: 600;
+      color: var(--silk-pink);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       VENUE SECTION (FEATURED WATERMARK DESIGN)
+       ========================================================================== */
+    .venue-outer-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      margin: 3rem 0;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+
+    /* Full-width couple background watermark */
+    .venue-bg-watermark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('066A0387.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(4px);
+      opacity: 0.15; /* 15% opacity as specified */
+      z-index: 1;
+    }
+
+    /* Dark-to-transparent overlay for text contrast */
+    .venue-gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255,249,245,0.4) 0%, rgba(255,249,245,0.85) 100%);
+      z-index: 2;
+    }
+
+    /* Frosted Glass Panel Container */
+    .venue-content-panel {
+      position: relative;
+      z-index: 3;
+      padding: 4rem 2rem;
+      max-width: 800px;
+      margin: 3rem auto;
+      background: rgba(255, 255, 255, 0.78); /* 78% frosted glass opacity */
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .venue-name {
+      font-family: var(--font-venue);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .venue-address {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 1rem 2.2rem;
+      background: linear-gradient(135deg, var(--gold-accent), #B8860B);
+      color: #FFF;
+      font-family: var(--font-body);
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 50px;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn-maps:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+      background: linear-gradient(135deg, #B8860B, var(--gold-accent));
+    }
+
+    /* ==========================================================================
+       COUNTDOWN TIMER
+       ========================================================================== */
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .timer-box {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 1rem;
+      border-radius: 16px;
+      min-width: 90px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    }
+
+    .timer-number {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+      line-height: 1;
+    }
+
+    .timer-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       GALLERY
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(212, 175, 55, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 30px;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       RSVP SECTION
+       ========================================================================== */
+    .rsvp-section {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(242,141,178,0.05) 0%, rgba(110,200,229,0.05) 100%);
+      border-radius: 30px;
+      padding: 4rem 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .btn-rsvp {
+      display: inline-block;
+      padding: 1.2rem 3.5rem;
+      background: transparent;
+      border: 2px solid var(--gold-accent);
+      color: var(--gold-accent);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      z-index: 1;
+    }
+
+    .btn-rsvp::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--gold-accent), #B8860B);
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+
+    .btn-rsvp:hover {
+      color: #FFF;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-rsvp:hover::before {
+      left: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    /* Dynamic Mobile Responsive Adjustments */
+    @media (max-width: 576px) {
+      section { padding: 3.5rem 1rem; }
+      .venue-content-panel { padding: 2.5rem 1rem; }
+      .timer-box { min-width: 70px; padding: 1rem 0.5rem; }
+      .timer-number { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE PRELOADER -->
+  <div id="preloader">
+    <div class="loader-names">O & P</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- FLOATING GOLD PETAL CANVAS -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- BACKGROUND MUSIC TOGGLE -->
+  <button class="music-control" id="musicToggle" aria-label="Toggle Music">
+    <i class="fa-solid fa-music"></i>
+  </button>
+  <audio id="bgAudio" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-wedding-402.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- LIGHTBOX CONTAINER FOR GALLERY -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img id="lightboxImg" src="" alt="Gallery Preview">
+  </div>
+
+  <!-- ==========================================================================
+     1. HERO SECTION
+     ========================================================================== -->
+  <header class="hero">
+    <!-- SVG Corner Accents -->
+    <svg class="corner-floral corner-tl" viewBox="0 0 100 100" fill="none" stroke="#D4AF37" stroke-width="1.5"><path d="M10,10 Q50,10 50,50 Q10,50 10,10 Z M50,10 Q90,10 90,50 M10,50 Q10,90 50,90"/></svg>
+    <svg class="corner-floral corner-tr" viewBox="0 0 100 100" fill="none" stroke="#D4AF37" stroke-width="1.5"><path d="M10,10 Q50,10 50,50 Q10,50 10,10 Z M50,10 Q90,10 90,50 M10,50 Q10,90 50,90"/></svg>
+
+    <div data-aos="fade-down" data-aos-duration="1200">
+      <span class="hero-subtitle">Together With Their Families</span>
+    </div>
+
+    <h1 class="hero-names" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="200">
+      Omkar <span>&</span> Pratiksha
+    </h1>
+
+    <div data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+      <p class="hero-date">AUGUST 30, 2026</p>
+      <div class="gold-divider">
+        <i class="fa-solid fa-gem"></i>
+      </div>
+      <p style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--text-muted);">
+        ARE GETTING MARRIED
+      </p>
+    </div>
+
+    <a href="#couple" class="scroll-indicator">
+      <span>Scroll</span>
+      <i class="fa-solid fa-angle-down"></i>
+    </a>
+  </header>
+
+  <!-- ==========================================================================
+     2. COUPLE SECTION
+     ========================================================================== -->
+  <section id="couple">
+    <div class="couple-container">
+      <div class="couple-img-wrapper" data-aos="fade-right" data-aos-duration="1200">
+        <img src="066A0387.jpg" alt="Omkar and Pratiksha">
+      </div>
+      <div class="couple-intro-text" data-aos="fade-left" data-aos-duration="1200">
+        <span class="section-tag">Our Love Story</span>
+        <h3>Beginning Of Forever</h3>
+        <p>
+          "Two souls with but a single thought, two hearts that beat as one."
+        </p>
+        <p>
+          We invite you to join us on this special journey as we embark on a lifetime of love, laughter, and togetherness. Your presence on our special day will make our celebrations truly unforgettable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     3. BRIDE & GROOM INDIVIDUAL PORTRAITS
+     ========================================================================== -->
+  <section>
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">The Couple</span>
+      <h2 class="section-title">Bride & Groom</h2>
+      <div class="gold-divider"><i class="fa-solid fa-heart"></i></div>
+    </div>
+
+    <div class="portraits-grid">
+      <!-- Bride Card -->
+      <div class="glass-card portrait-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="portrait-frame">
+          <img src="066A9886.jpg" alt="Pratiksha - The Bride">
+        </div>
+        <h3 class="portrait-name">Pratiksha</h3>
+        <span class="portrait-role">The Bride</span>
+      </div>
+
+      <!-- Groom Card -->
+      <div class="glass-card portrait-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="portrait-frame">
+          <img src="066A0436.jpg" alt="Omkar - The Groom">
+        </div>
+        <h3 class="portrait-name">Omkar</h3>
+        <span class="portrait-role">The Groom</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     4. WEDDING EVENTS TIMELINE
+     ========================================================================== -->
+  <section id="events">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Celebrations</span>
+      <h2 class="section-title">Wedding Events</h2>
+      <div class="gold-divider"><i class="fa-solid fa-calendar-check"></i></div>
+    </div>
+
+    <div class="events-grid">
+      <!-- Engagement Card -->
+      <div class="glass-card event-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="event-icon"><i class="fa-solid fa-ring"></i></div>
+        <h3 class="event-title">Engagement</h3>
+        <p class="event-date-time">29 AUG 2026 | 05:30 PM</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Join us as we officially exchange rings and seal our promise of togetherness.
+        </p>
+      </div>
+
+      <!-- Haldi Card -->
+      <div class="glass-card event-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="event-icon" style="background: linear-gradient(135deg, #FFE066, #D4AF37);"><i class="fa-solid fa-sun"></i></div>
+        <h3 class="event-title">Haldi Ceremony</h3>
+        <p class="event-date-time">29 AUG 2026 | 08:30 PM</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          A vibrant ceremony of yellow turmeric, traditional songs, and joy.
+        </p>
+      </div>
+
+      <!-- Wedding Card -->
+      <div class="glass-card event-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="event-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+        <h3 class="event-title">Wedding (Lagna)</h3>
+        <p class="event-date-time">30 AUG 2026 | 03:10 PM</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          The sacred nuptial ceremony where two souls unite forever.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     5. VENUE SECTION (FEATURED WATERMARK & FROSTED GLASS DESIGN)
+     ========================================================================== -->
+  <section id="venue">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Location</span>
+      <h2 class="section-title">The Grand Venue</h2>
+    </div>
+
+    <div class="venue-outer-wrapper" data-aos="zoom-in" data-aos-duration="1200">
+      <!-- Couple Full Watermark Background -->
+      <div class="venue-bg-watermark"></div>
+      
+      <!-- Gradient Overlay for Contrast -->
+      <div class="venue-gradient-overlay"></div>
+
+      <!-- Frosted Glass Content Panel -->
+      <div class="venue-content-panel">
+        <i class="fa-solid fa-location-dot" style="font-size: 2.5rem; color: var(--gold-accent); margin-bottom: 1rem;"></i>
+        <h3 class="venue-name">Imperial Banquets & Lawns</h3>
+        <p class="venue-address">
+          Ransing Heritage, Bhigwan Rd, Near Reliance Jio Petrol Pump, Baramati, Maharashtra – 413133
+        </p>
+
+        <a href="https://share.google/0Bvf8UUDEX30yOOIy" target="_blank" class="btn-maps">
+          <i class="fa-solid fa-map-location-dot"></i>
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     6. COUNTDOWN TIMER SECTION
+     ========================================================================== -->
+  <section>
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Save The Date</span>
+      <h2 class="section-title">Counting Down To The Big Day</h2>
+      <div class="gold-divider"><i class="fa-solid fa-clock"></i></div>
+    </div>
+
+    <div class="countdown-container" id="countdown" data-aos="fade-up" data-aos-delay="200">
+      <div class="timer-box">
+        <div class="timer-number" id="days">00</div>
+        <div class="timer-label">Days</div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-number" id="hours">00</div>
+        <div class="timer-label">Hours</div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-number" id="minutes">00</div>
+        <div class="timer-label">Minutes</div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-number" id="seconds">00</div>
+        <div class="timer-label">Seconds</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     7. GALLERY SECTION
+     ========================================================================== -->
+  <section id="gallery">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Memories</span>
+      <h2 class="section-title">Captured Moments</h2>
+      <div class="gold-divider"><i class="fa-solid fa-camera"></i></div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+        <img src="066A0387.jpg" alt="Gallery Photo 1">
+        <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+        <img src="066A0436.jpg" alt="Gallery Photo 2">
+        <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+        <img src="066A9886.jpg" alt="Gallery Photo 3">
+        <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     8. RSVP SECTION
+     ========================================================================== -->
+  <section id="rsvp">
+    <div class="rsvp-section" data-aos="zoom-in" data-aos-duration="1000">
+      <span class="section-tag">Are You Attending?</span>
+      <h2 class="section-title" style="margin-bottom: 1.5rem;">Celebrate With Us</h2>
+      <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem;">
+        Please confirm your presence to help us make the finest arrangements for your arrival.
+      </p>
+      <button class="btn-rsvp" onclick="alert('Thank you for honoring us with your presence! We look forward to seeing you.')">
+        Confirm RSVP
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Omkar &amp; Pratiksha</p>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">August 30, 2026 • Baramati</span>
+  </footer>
+
+  <!-- ==========================================================================
+     JAVASCRIPT LOGIC
+     ========================================================================== -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    /* 1. Initialize Scroll Animations */
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-out-cubic'
+    });
+
+    /* 2. Preloader Hide */
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      preloader.classList.add('fade-out');
+    });
+
+    /* 3. Dynamic Countdown Timer (Target: Aug 30, 2026 15:30:00) */
+    const targetDate = new Date('August 30, 2026 15:30:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference > 0) {
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* 4. Background Audio Controller */
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        musicBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+      } else {
+        audio.play();
+        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    /* 5. Lightbox Modal logic */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) {
+        lightbox.style.display = 'none';
+      }
+    });
+
+    /* 6. Gold Floating Petals Particle Canvas Animation */
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+    const particleCount = 25;
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height - canvas.height;
+        this.size = Math.random() * 4 + 2;
+        this.speedY = Math.random() * 1 + 0.5;
+        this.speedX = Math.random() * 0.6 - 0.3;
+        this.opacity = Math.random() * 0.5 + 0.3;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        if (this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
